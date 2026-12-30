@@ -35,6 +35,22 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "pytest>=8.0"
 
+      - name: Download production model release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download model-v1.0.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "ticketrouter-model-v1.zip" \
+            --dir release
+
+          mkdir -p models
+          unzip -o release/ticketrouter-model-v1.zip -d models
+
+          test -f models/config.json
+          test -f models/model.pt
+          test -f models/featurizer.json
+          
       - name: Compile backend and model code
         run: python -m compileall -q app src
 
