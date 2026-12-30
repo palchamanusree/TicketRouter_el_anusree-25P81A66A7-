@@ -20,7 +20,7 @@ COPY app/ ./app/
 COPY src/ ./src/
 
 # Production model files are supplied by GitHub Actions
-COPY models/ ./models/
+RUN mkdir -p models
 
 # Render provides PORT at runtime
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
