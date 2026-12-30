@@ -135,8 +135,7 @@ jobs:
         with:
           context: .
           push: true
-
           tags: |
-  ghcr.io/palchamanusree/ticketrouter_el_anusree-25p81a66a7-:latest
-  ghcr.io/palchamanusree/ticketrouter_el_anusree-25p81a66a7-:${{ github.sha }}
+             ghcr.io/palchamanusree/ticketrouter_el_anusree-25p81a66a7-:latest
+             ghcr.io/palchamanusree/ticketrouter_el_anusree-25p81a66a7-:${{ github.sha }}
 
