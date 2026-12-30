@@ -20,7 +20,7 @@ COPY app/ ./app/
 COPY src/ ./src/
 
 # Production model files are supplied by GitHub Actions
-RUN mkdir -p models
+RUN pip install --no-cache-dir gdown && mkdir -p models && gdown --folder "https://drive.google.com/drive/folders/1lxEI-5vyzxDQsuPimOnh-LICvBz-wjAc" -O models
 
 # Render provides PORT at runtime
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
